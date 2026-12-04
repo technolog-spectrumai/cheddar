@@ -147,7 +147,8 @@ def scope_ok(s, u, entities):
 
 
 def conditions(r, env):
-    """(holds, margin) of a rule's conditions: every ``when`` holds and every ``unless`` fails."""
+    """(holds, margin) of a rule's conditions: every ``when`` holds and every ``unless`` fails (read in order, up to
+    the first that does not)."""
     holds, margin = True, INF
     for c in r.get("conditions", []):
         v, m = ev(c["body"], env)
@@ -157,6 +158,8 @@ def conditions(r, env):
             v, m = not v, -m
         holds = holds and v
         margin = min(margin, m)
+        if not holds:
+            break                                   # Cedar's conditions are and-ed: the rest is not read
     return holds, margin
 
 

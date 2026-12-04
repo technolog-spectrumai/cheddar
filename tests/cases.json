@@ -1,0 +1,3383 @@
+{
+ "decide": [
+  {
+   "action": [
+    "Action",
+    "carry_pallet"
+   ],
+   "answer": {
+    "allowed": true,
+    "by": [
+     "cap-carry"
+    ],
+    "errors": [],
+    "margins": {},
+    "why": [
+     "ground units carry pallets"
+    ]
+   },
+   "context": {},
+   "doc": "site",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "carry_pallet"
+   ],
+   "answer": {
+    "allowed": false,
+    "by": [],
+    "errors": [],
+    "margins": {},
+    "why": [
+     "no policy permits it (default deny)"
+    ]
+   },
+   "context": {},
+   "doc": "site",
+   "principal": [
+    "Unit",
+    "d1"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "mow"
+   ],
+   "answer": {
+    "allowed": false,
+    "by": [
+     "z-c-evening"
+    ],
+    "errors": [],
+    "margins": {
+     "z-c-evening": -1
+    },
+    "why": [
+     "no mowing in zone C after 18:00"
+    ]
+   },
+   "context": {
+    "hour": 19
+   },
+   "doc": "site",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Zone",
+    "C1"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "mow"
+   ],
+   "answer": {
+    "allowed": true,
+    "by": [
+     "mow-any"
+    ],
+    "errors": [],
+    "margins": {
+     "z-c-evening": 6
+    },
+    "why": [
+     "mow-any"
+    ]
+   },
+   "context": {
+    "hour": 12
+   },
+   "doc": "site",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Zone",
+    "C1"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "move"
+   ],
+   "answer": {
+    "allowed": false,
+    "by": [
+     "people-2m"
+    ],
+    "errors": [],
+    "margins": {
+     "people-2m": -0.4
+    },
+    "why": [
+     "slow near people"
+    ]
+   },
+   "context": {
+    "person_m": 1.4,
+    "speed": 0.9
+   },
+   "doc": "site",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "move"
+   ],
+   "answer": {
+    "allowed": true,
+    "by": [
+     "move-any"
+    ],
+    "errors": [],
+    "margins": {
+     "people-2m": 0.2
+    },
+    "why": [
+     "move-any"
+    ]
+   },
+   "context": {
+    "person_m": 1.4,
+    "speed": 0.3
+   },
+   "doc": "site",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "move"
+   ],
+   "answer": {
+    "allowed": false,
+    "by": [
+     "people-2m"
+    ],
+    "errors": [
+     {
+      "error": "no attribute 'person_m' on {'speed': 0.9}",
+      "id": "people-2m"
+     }
+    ],
+    "margins": {},
+    "why": [
+     "slow near people"
+    ]
+   },
+   "context": {
+    "speed": 0.9
+   },
+   "doc": "site",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "stop"
+   ],
+   "answer": {
+    "allowed": false,
+    "by": [],
+    "errors": [],
+    "margins": {},
+    "why": [
+     "no policy permits it (default deny)"
+    ]
+   },
+   "context": {},
+   "doc": "site",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "lift"
+   ],
+   "answer": {
+    "allowed": false,
+    "by": [
+     "kinds",
+     "like",
+     "sets",
+     "arith",
+     "eq",
+     "attr"
+    ],
+    "errors": [
+     {
+      "error": "no attribute 'tag' on {}",
+      "id": "like"
+     },
+     {
+      "error": "no attribute 'flags' on {}",
+      "id": "sets"
+     },
+     {
+      "error": "no attribute 'speed' on {}",
+      "id": "arith"
+     },
+     {
+      "error": "no attribute 'crew' on {}",
+      "id": "eq"
+     },
+     {
+      "error": "no attribute 'alt' on {}",
+      "id": "attr"
+     }
+    ],
+    "margins": {
+     "ite": null,
+     "kinds": null
+    },
+    "why": [
+     "kinds",
+     "like",
+     "sets",
+     "arith",
+     "eq",
+     "attr"
+    ]
+   },
+   "context": {},
+   "doc": "more",
+   "principal": [
+    "Unit",
+    "d1"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "lift"
+   ],
+   "answer": {
+    "allowed": false,
+    "by": [
+     "eq"
+    ],
+    "errors": [],
+    "margins": {
+     "arith": 20,
+     "attr": null,
+     "eq": 0.0,
+     "ite": null,
+     "like": null,
+     "sets": null
+    },
+    "why": [
+     "eq"
+    ]
+   },
+   "context": {
+    "alt": 3,
+    "crew": 3,
+    "flags": [],
+    "mass": 10,
+    "speed": 2,
+    "tag": "hot-zA"
+   },
+   "doc": "more",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "lift"
+   ],
+   "answer": {
+    "allowed": false,
+    "by": [
+     "arith",
+     "ite"
+    ],
+    "errors": [],
+    "margins": {
+     "arith": -10.0,
+     "attr": null,
+     "eq": 1,
+     "ite": null,
+     "like": null,
+     "sets": null
+    },
+    "why": [
+     "arith",
+     "ite"
+    ]
+   },
+   "context": {
+    "crew": 2,
+    "flags": [
+     "dust"
+    ],
+    "mass": 20,
+    "night": true,
+    "speed": 2.5,
+    "tag": "hotter-zB"
+   },
+   "doc": "more",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "scan"
+   ],
+   "answer": {
+    "allowed": false,
+    "by": [
+     "sets",
+     "eq"
+    ],
+    "errors": [],
+    "margins": {
+     "arith": 39,
+     "attr": 2,
+     "eq": 0.0,
+     "ite": null,
+     "like": null,
+     "sets": null
+    },
+    "why": [
+     "sets",
+     "eq"
+    ]
+   },
+   "context": {
+    "alt": 12,
+    "crew": 3,
+    "flags": [
+     "flood"
+    ],
+    "mass": 1,
+    "speed": 1,
+    "tag": "x"
+   },
+   "doc": "more",
+   "principal": [
+    "Unit",
+    "d1"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "scan"
+   ],
+   "answer": {
+    "allowed": false,
+    "by": [
+     "eq",
+     "attr"
+    ],
+    "errors": [],
+    "margins": {
+     "arith": 39,
+     "attr": -6,
+     "eq": 0.0,
+     "ite": null,
+     "like": null,
+     "sets": null
+    },
+    "why": [
+     "eq",
+     "attr"
+    ]
+   },
+   "context": {
+    "alt": 4,
+    "crew": 3,
+    "flags": [],
+    "mass": 1,
+    "speed": 1,
+    "tag": "x"
+   },
+   "doc": "more",
+   "principal": [
+    "Unit",
+    "d1"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  }
+ ],
+ "docs": {
+  "flat": {
+   "mana": {
+    "accounts": {
+     "pekari": {
+      "start": 1.5
+     }
+    }
+   },
+   "quorum": [
+    {
+     "args": {
+      "mode": "area"
+     },
+     "id": "q-sweep",
+     "k": 3,
+     "kinds": [
+      "sweep"
+     ]
+    },
+    {
+     "id": "q-group",
+     "share": 0.5
+    }
+   ],
+   "tasks": [
+    {
+     "kinds": [
+      "stop"
+     ],
+     "lost_link": "hold"
+    },
+    {
+     "evidence": {
+      "kind": "delivery"
+     },
+     "kinds": [
+      "carry"
+     ]
+    },
+    {
+     "lost_link": "continue"
+    }
+   ],
+   "version": "site_work/1"
+  },
+  "more": {
+   "default": "allow",
+   "format": "cheddar/1",
+   "policies": [
+    {
+     "action": {
+      "entities": [
+       {
+        "id": "carry",
+        "type": "Action"
+       },
+       {
+        "id": "lift",
+        "type": "Action"
+       }
+      ],
+      "op": "in"
+     },
+     "effect": "forbid",
+     "id": "kinds",
+     "principal": {
+      "entity_type": "Unit",
+      "in": {
+       "id": "drone",
+       "type": "Kind"
+      },
+      "op": "is"
+     }
+    },
+    {
+     "conditions": [
+      {
+       "body": {
+        "like": {
+         "left": {
+          ".": {
+           "attr": "tag",
+           "left": {
+            "Var": "context"
+           }
+          }
+         },
+         "pattern": "hot*-z?"
+        }
+       },
+       "kind": "when"
+      }
+     ],
+     "effect": "forbid",
+     "id": "like"
+    },
+    {
+     "conditions": [
+      {
+       "body": {
+        "containsAny": {
+         "left": {
+          ".": {
+           "attr": "flags",
+           "left": {
+            "Var": "context"
+           }
+          }
+         },
+         "right": {
+          "Set": [
+           {
+            "Value": "fire"
+           },
+           {
+            "Value": "flood"
+           }
+          ]
+         }
+        }
+       },
+       "kind": "when"
+      }
+     ],
+     "effect": "forbid",
+     "id": "sets"
+    },
+    {
+     "conditions": [
+      {
+       "body": {
+        ">": {
+         "left": {
+          "*": {
+           "left": {
+            ".": {
+             "attr": "speed",
+             "left": {
+              "Var": "context"
+             }
+            }
+           },
+           "right": {
+            ".": {
+             "attr": "mass",
+             "left": {
+              "Var": "context"
+             }
+            }
+           }
+          }
+         },
+         "right": {
+          "Value": 40
+         }
+        }
+       },
+       "kind": "when"
+      }
+     ],
+     "effect": "forbid",
+     "id": "arith"
+    },
+    {
+     "conditions": [
+      {
+       "body": {
+        "if-then-else": {
+         "else": {
+          "Value": false
+         },
+         "if": {
+          "has": {
+           "attr": "night",
+           "left": {
+            "Var": "context"
+           }
+          }
+         },
+         "then": {
+          ".": {
+           "attr": "night",
+           "left": {
+            "Var": "context"
+           }
+          }
+         }
+        }
+       },
+       "kind": "when"
+      }
+     ],
+     "effect": "forbid",
+     "id": "ite"
+    },
+    {
+     "conditions": [
+      {
+       "body": {
+        "!=": {
+         "left": {
+          ".": {
+           "attr": "crew",
+           "left": {
+            "Var": "context"
+           }
+          }
+         },
+         "right": {
+          "Value": 3
+         }
+        }
+       },
+       "kind": "unless"
+      }
+     ],
+     "effect": "forbid",
+     "id": "eq"
+    },
+    {
+     "conditions": [
+      {
+       "body": {
+        "==": {
+         "left": {
+          ".": {
+           "attr": "kind",
+           "left": {
+            "Var": "principal"
+           }
+          }
+         },
+         "right": {
+          "Value": "drone"
+         }
+        }
+       },
+       "kind": "when"
+      },
+      {
+       "body": {
+        "!": {
+         "arg": {
+          "<": {
+           "left": {
+            "neg": {
+             "arg": {
+              ".": {
+               "attr": "alt",
+               "left": {
+                "Var": "context"
+               }
+              }
+             }
+            }
+           },
+           "right": {
+            "Value": -10
+           }
+          }
+         }
+        }
+       },
+       "kind": "when"
+      }
+     ],
+     "effect": "forbid",
+     "id": "attr"
+    }
+   ],
+   "settings": [
+    {
+     "id": "s1",
+     "principal": {
+      "entity": {
+       "id": "crew1",
+       "type": "Group"
+      },
+      "op": "in"
+     },
+     "set": {
+      "speed_max": 1.5
+     }
+    }
+   ]
+  },
+  "site": {
+   "default": "deny",
+   "format": "cheddar/1",
+   "policies": [
+    {
+     "action": {
+      "entity": {
+       "id": "carry_pallet",
+       "type": "Action"
+      },
+      "op": "=="
+     },
+     "conditions": [
+      {
+       "body": {
+        "in": {
+         "left": {
+          "Var": "principal"
+         },
+         "right": {
+          "Value": [
+           {
+            "__entity": {
+             "id": "agv",
+             "type": "Kind"
+            }
+           },
+           {
+            "__entity": {
+             "id": "forklift",
+             "type": "Kind"
+            }
+           }
+          ]
+         }
+        }
+       },
+       "kind": "when"
+      }
+     ],
+     "effect": "permit",
+     "id": "cap-carry",
+     "why": "ground units carry pallets"
+    },
+    {
+     "action": {
+      "entity": {
+       "id": "move",
+       "type": "Action"
+      },
+      "op": "=="
+     },
+     "effect": "permit",
+     "id": "move-any"
+    },
+    {
+     "action": {
+      "entity": {
+       "id": "mow",
+       "type": "Action"
+      },
+      "op": "=="
+     },
+     "effect": "permit",
+     "id": "mow-any"
+    },
+    {
+     "action": {
+      "entity": {
+       "id": "mow",
+       "type": "Action"
+      },
+      "op": "=="
+     },
+     "conditions": [
+      {
+       "body": {
+        "||": {
+         "left": {
+          ">=": {
+           "left": {
+            ".": {
+             "attr": "hour",
+             "left": {
+              "Var": "context"
+             }
+            }
+           },
+           "right": {
+            "Value": 18
+           }
+          }
+         },
+         "right": {
+          "<": {
+           "left": {
+            ".": {
+             "attr": "hour",
+             "left": {
+              "Var": "context"
+             }
+            }
+           },
+           "right": {
+            "Value": 6
+           }
+          }
+         }
+        }
+       },
+       "kind": "when"
+      }
+     ],
+     "effect": "forbid",
+     "id": "z-c-evening",
+     "resource": {
+      "entity": {
+       "id": "C",
+       "type": "Zone"
+      },
+      "op": "in"
+     },
+     "why": "no mowing in zone C after 18:00"
+    },
+    {
+     "action": {
+      "entity": {
+       "id": "move",
+       "type": "Action"
+      },
+      "op": "=="
+     },
+     "conditions": [
+      {
+       "body": {
+        "&&": {
+         "left": {
+          "<": {
+           "left": {
+            ".": {
+             "attr": "person_m",
+             "left": {
+              "Var": "context"
+             }
+            }
+           },
+           "right": {
+            "Value": 2.0
+           }
+          }
+         },
+         "right": {
+          ">": {
+           "left": {
+            ".": {
+             "attr": "speed",
+             "left": {
+              "Var": "context"
+             }
+            }
+           },
+           "right": {
+            "Value": 0.5
+           }
+          }
+         }
+        }
+       },
+       "kind": "when"
+      }
+     ],
+     "effect": "forbid",
+     "id": "people-2m",
+     "why": "slow near people"
+    }
+   ],
+   "settings": [
+    {
+     "action": {
+      "entity": {
+       "id": "stop",
+       "type": "Action"
+      },
+      "op": "=="
+     },
+     "id": "stop-hold",
+     "set": {
+      "lost_link": "hold"
+     }
+    },
+    {
+     "id": "everything",
+     "set": {
+      "evidence": {
+       "kind": "reported"
+      },
+      "lost_link": "continue"
+     }
+    }
+   ],
+   "version": "factory_site/2"
+  }
+ },
+ "entities": [
+  {
+   "attrs": {
+    "kind": "agv"
+   },
+   "parents": [
+    {
+     "id": "agv",
+     "type": "Kind"
+    },
+    {
+     "id": "crew1",
+     "type": "Group"
+    }
+   ],
+   "uid": {
+    "id": "a7",
+    "type": "Unit"
+   }
+  },
+  {
+   "attrs": {
+    "kind": "drone"
+   },
+   "parents": [
+    {
+     "id": "drone",
+     "type": "Kind"
+    }
+   ],
+   "uid": {
+    "id": "d1",
+    "type": "Unit"
+   }
+  },
+  {
+   "attrs": {},
+   "parents": [
+    {
+     "id": "C",
+     "type": "Zone"
+    }
+   ],
+   "uid": {
+    "id": "C1",
+    "type": "Zone"
+   }
+  }
+ ],
+ "flat_settings": [
+  {
+   "action": [
+    "Action",
+    "stop"
+   ],
+   "answer": {
+    "from": {
+     "evidence": "tasks-0",
+     "lost_link": "tasks-0",
+     "mana": "mana",
+     "quorum_k": "q-group",
+     "quorum_share": "q-group",
+     "when_cut_off": "tasks-0"
+    },
+    "set": {
+     "evidence": null,
+     "lost_link": "hold",
+     "mana": {
+      "accounts": {
+       "pekari": {
+        "start": 1.5
+       }
+      }
+     },
+     "quorum_k": null,
+     "quorum_share": 0.5,
+     "when_cut_off": null
+    }
+   },
+   "args": {}
+  },
+  {
+   "action": [
+    "Action",
+    "mow"
+   ],
+   "answer": {
+    "from": {
+     "evidence": "tasks-2",
+     "lost_link": "tasks-2",
+     "mana": "mana",
+     "quorum_k": "q-group",
+     "quorum_share": "q-group",
+     "when_cut_off": "tasks-2"
+    },
+    "set": {
+     "evidence": null,
+     "lost_link": "continue",
+     "mana": {
+      "accounts": {
+       "pekari": {
+        "start": 1.5
+       }
+      }
+     },
+     "quorum_k": null,
+     "quorum_share": 0.5,
+     "when_cut_off": null
+    }
+   },
+   "args": {}
+  },
+  {
+   "action": [
+    "Action",
+    "carry"
+   ],
+   "answer": {
+    "from": {
+     "evidence": "tasks-1",
+     "lost_link": "tasks-1",
+     "mana": "mana",
+     "quorum_k": "q-group",
+     "quorum_share": "q-group",
+     "when_cut_off": "tasks-1"
+    },
+    "set": {
+     "evidence": {
+      "kind": "delivery"
+     },
+     "lost_link": null,
+     "mana": {
+      "accounts": {
+       "pekari": {
+        "start": 1.5
+       }
+      }
+     },
+     "quorum_k": null,
+     "quorum_share": 0.5,
+     "when_cut_off": null
+    }
+   },
+   "args": {}
+  },
+  {
+   "action": [
+    "Action",
+    "sweep"
+   ],
+   "answer": {
+    "from": {
+     "evidence": "tasks-2",
+     "lost_link": "tasks-2",
+     "mana": "mana",
+     "quorum_k": "q-sweep",
+     "quorum_share": "q-sweep",
+     "when_cut_off": "tasks-2"
+    },
+    "set": {
+     "evidence": null,
+     "lost_link": "continue",
+     "mana": {
+      "accounts": {
+       "pekari": {
+        "start": 1.5
+       }
+      }
+     },
+     "quorum_k": 3,
+     "quorum_share": null,
+     "when_cut_off": null
+    }
+   },
+   "args": {
+    "mode": "area"
+   }
+  },
+  {
+   "action": [
+    "Action",
+    "sweep"
+   ],
+   "answer": {
+    "from": {
+     "evidence": "tasks-2",
+     "lost_link": "tasks-2",
+     "mana": "mana",
+     "quorum_k": "q-group",
+     "quorum_share": "q-group",
+     "when_cut_off": "tasks-2"
+    },
+    "set": {
+     "evidence": null,
+     "lost_link": "continue",
+     "mana": {
+      "accounts": {
+       "pekari": {
+        "start": 1.5
+       }
+      }
+     },
+     "quorum_k": null,
+     "quorum_share": 0.5,
+     "when_cut_off": null
+    }
+   },
+   "args": {
+    "mode": "spot"
+   }
+  },
+  {
+   "action": [
+    "Action",
+    "sweep"
+   ],
+   "answer": {
+    "from": {
+     "evidence": "tasks-2",
+     "lost_link": "tasks-2",
+     "mana": "mana",
+     "quorum_k": "q-group",
+     "quorum_share": "q-group",
+     "when_cut_off": "tasks-2"
+    },
+    "set": {
+     "evidence": null,
+     "lost_link": "continue",
+     "mana": {
+      "accounts": {
+       "pekari": {
+        "start": 1.5
+       }
+      }
+     },
+     "quorum_k": null,
+     "quorum_share": 0.5,
+     "when_cut_off": null
+    }
+   },
+   "args": {}
+  }
+ ],
+ "from_flat": [
+  {
+   "cheddar": {
+    "default": "allow",
+    "format": "cheddar/1",
+    "policies": [],
+    "settings": [
+     {
+      "action": {
+       "entities": [
+        {
+         "id": "stop",
+         "type": "Action"
+        }
+       ],
+       "op": "in"
+      },
+      "id": "tasks-0",
+      "set": {
+       "evidence": null,
+       "lost_link": "hold",
+       "when_cut_off": null
+      }
+     },
+     {
+      "action": {
+       "entities": [
+        {
+         "id": "carry",
+         "type": "Action"
+        }
+       ],
+       "op": "in"
+      },
+      "id": "tasks-1",
+      "set": {
+       "evidence": {
+        "kind": "delivery"
+       },
+       "lost_link": null,
+       "when_cut_off": null
+      }
+     },
+     {
+      "id": "tasks-2",
+      "set": {
+       "evidence": null,
+       "lost_link": "continue",
+       "when_cut_off": null
+      }
+     },
+     {
+      "action": {
+       "entities": [
+        {
+         "id": "sweep",
+         "type": "Action"
+        }
+       ],
+       "op": "in"
+      },
+      "conditions": [
+       {
+        "body": {
+         "&&": {
+          "left": {
+           "has": {
+            "attr": "mode",
+            "left": {
+             ".": {
+              "attr": "args",
+              "left": {
+               "Var": "context"
+              }
+             }
+            }
+           }
+          },
+          "right": {
+           "contains": {
+            "left": {
+             "Value": [
+              "area"
+             ]
+            },
+            "right": {
+             ".": {
+              "attr": "mode",
+              "left": {
+               ".": {
+                "attr": "args",
+                "left": {
+                 "Var": "context"
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "id": "q-sweep",
+      "set": {
+       "quorum_k": 3,
+       "quorum_share": null
+      }
+     },
+     {
+      "id": "q-group",
+      "set": {
+       "quorum_k": null,
+       "quorum_share": 0.5
+      }
+     },
+     {
+      "id": "mana",
+      "set": {
+       "mana": {
+        "accounts": {
+         "pekari": {
+          "start": 1.5
+         }
+        }
+       }
+      }
+     }
+    ],
+    "version": "site_work/1"
+   },
+   "flat": {
+    "mana": {
+     "accounts": {
+      "pekari": {
+       "start": 1.5
+      }
+     }
+    },
+    "quorum": [
+     {
+      "args": {
+       "mode": "area"
+      },
+      "id": "q-sweep",
+      "k": 3,
+      "kinds": [
+       "sweep"
+      ]
+     },
+     {
+      "id": "q-group",
+      "share": 0.5
+     }
+    ],
+    "tasks": [
+     {
+      "kinds": [
+       "stop"
+      ],
+      "lost_link": "hold"
+     },
+     {
+      "evidence": {
+       "kind": "delivery"
+      },
+      "kinds": [
+       "carry"
+      ]
+     },
+     {
+      "lost_link": "continue"
+     }
+    ],
+    "version": "site_work/1"
+   }
+  },
+  {
+   "cheddar": {
+    "default": "allow",
+    "format": "cheddar/1",
+    "policies": [],
+    "settings": []
+   },
+   "flat": null
+  }
+ ],
+ "problems": [
+  {
+   "doc": null,
+   "problems": [
+    "a document is an object"
+   ]
+  },
+  {
+   "doc": {},
+   "problems": [
+    "format: cheddar/1",
+    "default: deny or allow (what happens when no policy permits)"
+   ]
+  },
+  {
+   "doc": {
+    "default": "maybe",
+    "format": "cheddar/1",
+    "policies": [
+     {
+      "action": {
+       "entity": {
+        "id": "carry_pallet",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "conditions": [
+       {
+        "body": {
+         "in": {
+          "left": {
+           "Var": "principal"
+          },
+          "right": {
+           "Value": [
+            {
+             "__entity": {
+              "id": "agv",
+              "type": "Kind"
+             }
+            },
+            {
+             "__entity": {
+              "id": "forklift",
+              "type": "Kind"
+             }
+            }
+           ]
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "permit",
+      "id": "cap-carry",
+      "why": "ground units carry pallets"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "move",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "effect": "permit",
+      "id": "move-any"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "mow",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "effect": "permit",
+      "id": "mow-any"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "mow",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "conditions": [
+       {
+        "body": {
+         "||": {
+          "left": {
+           ">=": {
+            "left": {
+             ".": {
+              "attr": "hour",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 18
+            }
+           }
+          },
+          "right": {
+           "<": {
+            "left": {
+             ".": {
+              "attr": "hour",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 6
+            }
+           }
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "z-c-evening",
+      "resource": {
+       "entity": {
+        "id": "C",
+        "type": "Zone"
+       },
+       "op": "in"
+      },
+      "why": "no mowing in zone C after 18:00"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "move",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "conditions": [
+       {
+        "body": {
+         "&&": {
+          "left": {
+           "<": {
+            "left": {
+             ".": {
+              "attr": "person_m",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 2.0
+            }
+           }
+          },
+          "right": {
+           ">": {
+            "left": {
+             ".": {
+              "attr": "speed",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 0.5
+            }
+           }
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "people-2m",
+      "why": "slow near people"
+     }
+    ],
+    "settings": [
+     {
+      "action": {
+       "entity": {
+        "id": "stop",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "id": "stop-hold",
+      "set": {
+       "lost_link": "hold"
+      }
+     },
+     {
+      "id": "everything",
+      "set": {
+       "evidence": {
+        "kind": "reported"
+       },
+       "lost_link": "continue"
+      }
+     }
+    ],
+    "version": "factory_site/2"
+   },
+   "problems": [
+    "default: deny or allow (what happens when no policy permits)"
+   ]
+  },
+  {
+   "doc": {
+    "default": "deny",
+    "format": "cheddar/1",
+    "policies": [
+     {
+      "action": {
+       "op": "near"
+      },
+      "effect": "permit",
+      "id": "x"
+     }
+    ],
+    "settings": [
+     {
+      "action": {
+       "entity": {
+        "id": "stop",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "id": "stop-hold",
+      "set": {
+       "lost_link": "hold"
+      }
+     },
+     {
+      "id": "everything",
+      "set": {
+       "evidence": {
+        "kind": "reported"
+       },
+       "lost_link": "continue"
+      }
+     }
+    ],
+    "version": "factory_site/2"
+   },
+   "problems": [
+    "policies/0/action: op is All, ==, in or is"
+   ]
+  },
+  {
+   "doc": {
+    "default": "deny",
+    "format": "cheddar/1",
+    "policies": [
+     {
+      "conditions": [
+       {
+        "body": {
+         "eval": 1
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "permit",
+      "id": "x"
+     }
+    ],
+    "settings": [
+     {
+      "action": {
+       "entity": {
+        "id": "stop",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "id": "stop-hold",
+      "set": {
+       "lost_link": "hold"
+      }
+     },
+     {
+      "id": "everything",
+      "set": {
+       "evidence": {
+        "kind": "reported"
+       },
+       "lost_link": "continue"
+      }
+     }
+    ],
+    "version": "factory_site/2"
+   },
+   "problems": [
+    "policies/0/conditions/0/eval: unknown operator (Cheddar has ==, !=, <, <=, >, >=, +, -, *, &&, ||, in, contains, containsAll, containsAny, !, neg, Value, Var, ., has, like, if-then-else, Set, Record)"
+   ]
+  },
+  {
+   "doc": {
+    "default": "deny",
+    "format": "cheddar/1",
+    "policies": [
+     {
+      "action": {
+       "entity": {
+        "id": "carry_pallet",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "conditions": [
+       {
+        "body": {
+         "in": {
+          "left": {
+           "Var": "principal"
+          },
+          "right": {
+           "Value": [
+            {
+             "__entity": {
+              "id": "agv",
+              "type": "Kind"
+             }
+            },
+            {
+             "__entity": {
+              "id": "forklift",
+              "type": "Kind"
+             }
+            }
+           ]
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "permit",
+      "id": "cap-carry",
+      "why": "ground units carry pallets"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "move",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "effect": "permit",
+      "id": "move-any"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "mow",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "effect": "permit",
+      "id": "mow-any"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "mow",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "conditions": [
+       {
+        "body": {
+         "||": {
+          "left": {
+           ">=": {
+            "left": {
+             ".": {
+              "attr": "hour",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 18
+            }
+           }
+          },
+          "right": {
+           "<": {
+            "left": {
+             ".": {
+              "attr": "hour",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 6
+            }
+           }
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "z-c-evening",
+      "resource": {
+       "entity": {
+        "id": "C",
+        "type": "Zone"
+       },
+       "op": "in"
+      },
+      "why": "no mowing in zone C after 18:00"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "move",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "conditions": [
+       {
+        "body": {
+         "&&": {
+          "left": {
+           "<": {
+            "left": {
+             ".": {
+              "attr": "person_m",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 2.0
+            }
+           }
+          },
+          "right": {
+           ">": {
+            "left": {
+             ".": {
+              "attr": "speed",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 0.5
+            }
+           }
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "people-2m",
+      "why": "slow near people"
+     }
+    ],
+    "settings": [
+     {
+      "id": "stop-hold",
+      "set": 3
+     }
+    ],
+    "version": "factory_site/2"
+   },
+   "problems": [
+    "settings/0: set: an object"
+   ]
+  },
+  {
+   "doc": {
+    "default": "deny",
+    "format": "cheddar/1",
+    "policies": [
+     {
+      "action": {
+       "entity": {
+        "id": "carry_pallet",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "conditions": [
+       {
+        "body": {
+         "in": {
+          "left": {
+           "Var": "principal"
+          },
+          "right": {
+           "Value": [
+            {
+             "__entity": {
+              "id": "agv",
+              "type": "Kind"
+             }
+            },
+            {
+             "__entity": {
+              "id": "forklift",
+              "type": "Kind"
+             }
+            }
+           ]
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "permit",
+      "id": "cap-carry",
+      "why": "ground units carry pallets"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "move",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "effect": "permit",
+      "id": "move-any"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "mow",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "effect": "permit",
+      "id": "mow-any"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "mow",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "conditions": [
+       {
+        "body": {
+         "||": {
+          "left": {
+           ">=": {
+            "left": {
+             ".": {
+              "attr": "hour",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 18
+            }
+           }
+          },
+          "right": {
+           "<": {
+            "left": {
+             ".": {
+              "attr": "hour",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 6
+            }
+           }
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "z-c-evening",
+      "resource": {
+       "entity": {
+        "id": "C",
+        "type": "Zone"
+       },
+       "op": "in"
+      },
+      "why": "no mowing in zone C after 18:00"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "move",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "conditions": [
+       {
+        "body": {
+         "&&": {
+          "left": {
+           "<": {
+            "left": {
+             ".": {
+              "attr": "person_m",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 2.0
+            }
+           }
+          },
+          "right": {
+           ">": {
+            "left": {
+             ".": {
+              "attr": "speed",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 0.5
+            }
+           }
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "people-2m",
+      "why": "slow near people"
+     }
+    ],
+    "settings": [
+     {
+      "action": {
+       "entity": {
+        "id": "stop",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "id": "stop-hold",
+      "set": {
+       "lost_link": "hold"
+      }
+     },
+     {
+      "id": "everything",
+      "set": {
+       "evidence": {
+        "kind": "reported"
+       },
+       "lost_link": "continue"
+      }
+     }
+    ],
+    "version": "factory_site/2"
+   },
+   "problems": []
+  },
+  {
+   "doc": {
+    "default": "allow",
+    "format": "cheddar/1",
+    "policies": [
+     {
+      "action": {
+       "entities": [
+        {
+         "id": "carry",
+         "type": "Action"
+        },
+        {
+         "id": "lift",
+         "type": "Action"
+        }
+       ],
+       "op": "in"
+      },
+      "effect": "forbid",
+      "id": "kinds",
+      "principal": {
+       "entity_type": "Unit",
+       "in": {
+        "id": "drone",
+        "type": "Kind"
+       },
+       "op": "is"
+      }
+     },
+     {
+      "conditions": [
+       {
+        "body": {
+         "like": {
+          "left": {
+           ".": {
+            "attr": "tag",
+            "left": {
+             "Var": "context"
+            }
+           }
+          },
+          "pattern": "hot*-z?"
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "like"
+     },
+     {
+      "conditions": [
+       {
+        "body": {
+         "containsAny": {
+          "left": {
+           ".": {
+            "attr": "flags",
+            "left": {
+             "Var": "context"
+            }
+           }
+          },
+          "right": {
+           "Set": [
+            {
+             "Value": "fire"
+            },
+            {
+             "Value": "flood"
+            }
+           ]
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "sets"
+     },
+     {
+      "conditions": [
+       {
+        "body": {
+         ">": {
+          "left": {
+           "*": {
+            "left": {
+             ".": {
+              "attr": "speed",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             ".": {
+              "attr": "mass",
+              "left": {
+               "Var": "context"
+              }
+             }
+            }
+           }
+          },
+          "right": {
+           "Value": 40
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "arith"
+     },
+     {
+      "conditions": [
+       {
+        "body": {
+         "if-then-else": {
+          "else": {
+           "Value": false
+          },
+          "if": {
+           "has": {
+            "attr": "night",
+            "left": {
+             "Var": "context"
+            }
+           }
+          },
+          "then": {
+           ".": {
+            "attr": "night",
+            "left": {
+             "Var": "context"
+            }
+           }
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "ite"
+     },
+     {
+      "conditions": [
+       {
+        "body": {
+         "!=": {
+          "left": {
+           ".": {
+            "attr": "crew",
+            "left": {
+             "Var": "context"
+            }
+           }
+          },
+          "right": {
+           "Value": 3
+          }
+         }
+        },
+        "kind": "unless"
+       }
+      ],
+      "effect": "forbid",
+      "id": "eq"
+     },
+     {
+      "conditions": [
+       {
+        "body": {
+         "==": {
+          "left": {
+           ".": {
+            "attr": "kind",
+            "left": {
+             "Var": "principal"
+            }
+           }
+          },
+          "right": {
+           "Value": "drone"
+          }
+         }
+        },
+        "kind": "when"
+       },
+       {
+        "body": {
+         "!": {
+          "arg": {
+           "<": {
+            "left": {
+             "neg": {
+              "arg": {
+               ".": {
+                "attr": "alt",
+                "left": {
+                 "Var": "context"
+                }
+               }
+              }
+             }
+            },
+            "right": {
+             "Value": -10
+            }
+           }
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "attr"
+     }
+    ],
+    "settings": [
+     {
+      "id": "s1",
+      "principal": {
+       "entity": {
+        "id": "crew1",
+        "type": "Group"
+       },
+       "op": "in"
+      },
+      "set": {
+       "speed_max": 1.5
+      }
+     }
+    ]
+   },
+   "problems": []
+  }
+ ],
+ "settings": [
+  {
+   "action": [
+    "Action",
+    "carry_pallet"
+   ],
+   "answer": {
+    "from": {
+     "evidence": "everything",
+     "lost_link": "everything"
+    },
+    "set": {
+     "evidence": {
+      "kind": "reported"
+     },
+     "lost_link": "continue"
+    }
+   },
+   "context": {},
+   "doc": "site",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "carry_pallet"
+   ],
+   "answer": {
+    "from": {
+     "evidence": "everything",
+     "lost_link": "everything"
+    },
+    "set": {
+     "evidence": {
+      "kind": "reported"
+     },
+     "lost_link": "continue"
+    }
+   },
+   "context": {},
+   "doc": "site",
+   "principal": [
+    "Unit",
+    "d1"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "mow"
+   ],
+   "answer": {
+    "from": {
+     "evidence": "everything",
+     "lost_link": "everything"
+    },
+    "set": {
+     "evidence": {
+      "kind": "reported"
+     },
+     "lost_link": "continue"
+    }
+   },
+   "context": {
+    "hour": 19
+   },
+   "doc": "site",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Zone",
+    "C1"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "mow"
+   ],
+   "answer": {
+    "from": {
+     "evidence": "everything",
+     "lost_link": "everything"
+    },
+    "set": {
+     "evidence": {
+      "kind": "reported"
+     },
+     "lost_link": "continue"
+    }
+   },
+   "context": {
+    "hour": 12
+   },
+   "doc": "site",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Zone",
+    "C1"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "move"
+   ],
+   "answer": {
+    "from": {
+     "evidence": "everything",
+     "lost_link": "everything"
+    },
+    "set": {
+     "evidence": {
+      "kind": "reported"
+     },
+     "lost_link": "continue"
+    }
+   },
+   "context": {
+    "person_m": 1.4,
+    "speed": 0.9
+   },
+   "doc": "site",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "move"
+   ],
+   "answer": {
+    "from": {
+     "evidence": "everything",
+     "lost_link": "everything"
+    },
+    "set": {
+     "evidence": {
+      "kind": "reported"
+     },
+     "lost_link": "continue"
+    }
+   },
+   "context": {
+    "person_m": 1.4,
+    "speed": 0.3
+   },
+   "doc": "site",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "move"
+   ],
+   "answer": {
+    "from": {
+     "evidence": "everything",
+     "lost_link": "everything"
+    },
+    "set": {
+     "evidence": {
+      "kind": "reported"
+     },
+     "lost_link": "continue"
+    }
+   },
+   "context": {
+    "speed": 0.9
+   },
+   "doc": "site",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "stop"
+   ],
+   "answer": {
+    "from": {
+     "evidence": "everything",
+     "lost_link": "stop-hold"
+    },
+    "set": {
+     "evidence": {
+      "kind": "reported"
+     },
+     "lost_link": "hold"
+    }
+   },
+   "context": {},
+   "doc": "site",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "lift"
+   ],
+   "answer": {
+    "from": {},
+    "set": {}
+   },
+   "context": {},
+   "doc": "more",
+   "principal": [
+    "Unit",
+    "d1"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "lift"
+   ],
+   "answer": {
+    "from": {
+     "speed_max": "s1"
+    },
+    "set": {
+     "speed_max": 1.5
+    }
+   },
+   "context": {
+    "alt": 3,
+    "crew": 3,
+    "flags": [],
+    "mass": 10,
+    "speed": 2,
+    "tag": "hot-zA"
+   },
+   "doc": "more",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "lift"
+   ],
+   "answer": {
+    "from": {
+     "speed_max": "s1"
+    },
+    "set": {
+     "speed_max": 1.5
+    }
+   },
+   "context": {
+    "crew": 2,
+    "flags": [
+     "dust"
+    ],
+    "mass": 20,
+    "night": true,
+    "speed": 2.5,
+    "tag": "hotter-zB"
+   },
+   "doc": "more",
+   "principal": [
+    "Unit",
+    "a7"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "scan"
+   ],
+   "answer": {
+    "from": {},
+    "set": {}
+   },
+   "context": {
+    "alt": 12,
+    "crew": 3,
+    "flags": [
+     "flood"
+    ],
+    "mass": 1,
+    "speed": 1,
+    "tag": "x"
+   },
+   "doc": "more",
+   "principal": [
+    "Unit",
+    "d1"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  },
+  {
+   "action": [
+    "Action",
+    "scan"
+   ],
+   "answer": {
+    "from": {},
+    "set": {}
+   },
+   "context": {
+    "alt": 4,
+    "crew": 3,
+    "flags": [],
+    "mass": 1,
+    "speed": 1,
+    "tag": "x"
+   },
+   "doc": "more",
+   "principal": [
+    "Unit",
+    "d1"
+   ],
+   "resource": [
+    "Site",
+    "site"
+   ]
+  }
+ ],
+ "versions": [
+  {
+   "doc": {
+    "default": "deny",
+    "format": "cheddar/1",
+    "policies": [
+     {
+      "action": {
+       "entity": {
+        "id": "carry_pallet",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "conditions": [
+       {
+        "body": {
+         "in": {
+          "left": {
+           "Var": "principal"
+          },
+          "right": {
+           "Value": [
+            {
+             "__entity": {
+              "id": "agv",
+              "type": "Kind"
+             }
+            },
+            {
+             "__entity": {
+              "id": "forklift",
+              "type": "Kind"
+             }
+            }
+           ]
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "permit",
+      "id": "cap-carry",
+      "why": "ground units carry pallets"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "move",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "effect": "permit",
+      "id": "move-any"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "mow",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "effect": "permit",
+      "id": "mow-any"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "mow",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "conditions": [
+       {
+        "body": {
+         "||": {
+          "left": {
+           ">=": {
+            "left": {
+             ".": {
+              "attr": "hour",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 18
+            }
+           }
+          },
+          "right": {
+           "<": {
+            "left": {
+             ".": {
+              "attr": "hour",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 6
+            }
+           }
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "z-c-evening",
+      "resource": {
+       "entity": {
+        "id": "C",
+        "type": "Zone"
+       },
+       "op": "in"
+      },
+      "why": "no mowing in zone C after 18:00"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "move",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "conditions": [
+       {
+        "body": {
+         "&&": {
+          "left": {
+           "<": {
+            "left": {
+             ".": {
+              "attr": "person_m",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 2.0
+            }
+           }
+          },
+          "right": {
+           ">": {
+            "left": {
+             ".": {
+              "attr": "speed",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 0.5
+            }
+           }
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "people-2m",
+      "why": "slow near people"
+     }
+    ],
+    "settings": [
+     {
+      "action": {
+       "entity": {
+        "id": "stop",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "id": "stop-hold",
+      "set": {
+       "lost_link": "hold"
+      }
+     },
+     {
+      "id": "everything",
+      "set": {
+       "evidence": {
+        "kind": "reported"
+       },
+       "lost_link": "continue"
+      }
+     }
+    ],
+    "version": "factory_site/2"
+   },
+   "version": "factory_site/2"
+  },
+  {
+   "doc": {
+    "default": "deny",
+    "format": "cheddar/1",
+    "policies": [
+     {
+      "action": {
+       "entity": {
+        "id": "carry_pallet",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "conditions": [
+       {
+        "body": {
+         "in": {
+          "left": {
+           "Var": "principal"
+          },
+          "right": {
+           "Value": [
+            {
+             "__entity": {
+              "id": "agv",
+              "type": "Kind"
+             }
+            },
+            {
+             "__entity": {
+              "id": "forklift",
+              "type": "Kind"
+             }
+            }
+           ]
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "permit",
+      "id": "cap-carry",
+      "why": "ground units carry pallets"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "move",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "effect": "permit",
+      "id": "move-any"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "mow",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "effect": "permit",
+      "id": "mow-any"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "mow",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "conditions": [
+       {
+        "body": {
+         "||": {
+          "left": {
+           ">=": {
+            "left": {
+             ".": {
+              "attr": "hour",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 18
+            }
+           }
+          },
+          "right": {
+           "<": {
+            "left": {
+             ".": {
+              "attr": "hour",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 6
+            }
+           }
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "z-c-evening",
+      "resource": {
+       "entity": {
+        "id": "C",
+        "type": "Zone"
+       },
+       "op": "in"
+      },
+      "why": "no mowing in zone C after 18:00"
+     },
+     {
+      "action": {
+       "entity": {
+        "id": "move",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "conditions": [
+       {
+        "body": {
+         "&&": {
+          "left": {
+           "<": {
+            "left": {
+             ".": {
+              "attr": "person_m",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 2.0
+            }
+           }
+          },
+          "right": {
+           ">": {
+            "left": {
+             ".": {
+              "attr": "speed",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             "Value": 0.5
+            }
+           }
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "people-2m",
+      "why": "slow near people"
+     }
+    ],
+    "settings": [
+     {
+      "action": {
+       "entity": {
+        "id": "stop",
+        "type": "Action"
+       },
+       "op": "=="
+      },
+      "id": "stop-hold",
+      "set": {
+       "lost_link": "hold"
+      }
+     },
+     {
+      "id": "everything",
+      "set": {
+       "evidence": {
+        "kind": "reported"
+       },
+       "lost_link": "continue"
+      }
+     }
+    ],
+    "version": null
+   },
+   "version": "sha256:7a47a61c235836b0"
+  },
+  {
+   "doc": {
+    "default": "allow",
+    "format": "cheddar/1",
+    "policies": [
+     {
+      "action": {
+       "entities": [
+        {
+         "id": "carry",
+         "type": "Action"
+        },
+        {
+         "id": "lift",
+         "type": "Action"
+        }
+       ],
+       "op": "in"
+      },
+      "effect": "forbid",
+      "id": "kinds",
+      "principal": {
+       "entity_type": "Unit",
+       "in": {
+        "id": "drone",
+        "type": "Kind"
+       },
+       "op": "is"
+      }
+     },
+     {
+      "conditions": [
+       {
+        "body": {
+         "like": {
+          "left": {
+           ".": {
+            "attr": "tag",
+            "left": {
+             "Var": "context"
+            }
+           }
+          },
+          "pattern": "hot*-z?"
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "like"
+     },
+     {
+      "conditions": [
+       {
+        "body": {
+         "containsAny": {
+          "left": {
+           ".": {
+            "attr": "flags",
+            "left": {
+             "Var": "context"
+            }
+           }
+          },
+          "right": {
+           "Set": [
+            {
+             "Value": "fire"
+            },
+            {
+             "Value": "flood"
+            }
+           ]
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "sets"
+     },
+     {
+      "conditions": [
+       {
+        "body": {
+         ">": {
+          "left": {
+           "*": {
+            "left": {
+             ".": {
+              "attr": "speed",
+              "left": {
+               "Var": "context"
+              }
+             }
+            },
+            "right": {
+             ".": {
+              "attr": "mass",
+              "left": {
+               "Var": "context"
+              }
+             }
+            }
+           }
+          },
+          "right": {
+           "Value": 40
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "arith"
+     },
+     {
+      "conditions": [
+       {
+        "body": {
+         "if-then-else": {
+          "else": {
+           "Value": false
+          },
+          "if": {
+           "has": {
+            "attr": "night",
+            "left": {
+             "Var": "context"
+            }
+           }
+          },
+          "then": {
+           ".": {
+            "attr": "night",
+            "left": {
+             "Var": "context"
+            }
+           }
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "ite"
+     },
+     {
+      "conditions": [
+       {
+        "body": {
+         "!=": {
+          "left": {
+           ".": {
+            "attr": "crew",
+            "left": {
+             "Var": "context"
+            }
+           }
+          },
+          "right": {
+           "Value": 3
+          }
+         }
+        },
+        "kind": "unless"
+       }
+      ],
+      "effect": "forbid",
+      "id": "eq"
+     },
+     {
+      "conditions": [
+       {
+        "body": {
+         "==": {
+          "left": {
+           ".": {
+            "attr": "kind",
+            "left": {
+             "Var": "principal"
+            }
+           }
+          },
+          "right": {
+           "Value": "drone"
+          }
+         }
+        },
+        "kind": "when"
+       },
+       {
+        "body": {
+         "!": {
+          "arg": {
+           "<": {
+            "left": {
+             "neg": {
+              "arg": {
+               ".": {
+                "attr": "alt",
+                "left": {
+                 "Var": "context"
+                }
+               }
+              }
+             }
+            },
+            "right": {
+             "Value": -10
+            }
+           }
+          }
+         }
+        },
+        "kind": "when"
+       }
+      ],
+      "effect": "forbid",
+      "id": "attr"
+     }
+    ],
+    "settings": [
+     {
+      "id": "s1",
+      "principal": {
+       "entity": {
+        "id": "crew1",
+        "type": "Group"
+       },
+       "op": "in"
+      },
+      "set": {
+       "speed_max": 1.5
+      }
+     }
+    ]
+   },
+   "version": "sha256:3ddc948c6aa385cd"
+  }
+ ]
+}

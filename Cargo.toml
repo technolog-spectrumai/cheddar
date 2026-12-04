@@ -1,0 +1,8 @@
+# Cheddar's Rust workspace: the `cheddar` crate, the twin of the Python package (python/cheddar), equal on tests/cases.json.
+[workspace]
+resolver = "2"
+members = ["crates/cheddar"]
+
+[workspace.package]
+edition = "2021"
+repository = "https://github.com/technolog-spectrumai/cheddar"

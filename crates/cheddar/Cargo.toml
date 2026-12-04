@@ -1,0 +1,13 @@
+[package]
+name = "cheddar"
+version = "0.1.0"
+description = "Cedar's policies for robotics: the site rules a robot swarm works under"
+edition.workspace = true
+repository.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+serde_json = "1"
+sha2 = "0.10"
