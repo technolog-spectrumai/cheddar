@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 240" width="260" height="240">
+  <title>Cheddar</title>
+  <g stroke="#7a1028" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- the block -->
+    <path d="M40 60 Q42 42 62 38 L165 22 Q178 20 190 28 L205 40 L200 52 L208 58 L214 72 L210 84 L212 190 Q212 205 198 207 L80 214 Q66 215 56 204 L36 180 Q28 170 28 158 L30 78 Q30 68 40 60 Z" fill="#fa6a0a"/>
+    <!-- the top face -->
+    <path d="M40 60 Q42 42 62 38 L165 22 Q178 20 190 28 L205 40 L200 52 L208 58 L214 72 L72 86 Z" fill="#fb8c3c" stroke-width="0"/>
+    <path d="M40 60 L72 86 L214 72" fill="none" stroke-width="0"/>
+    <!-- the feet -->
+    <ellipse cx="98" cy="203" rx="30" ry="26" fill="#fa6a0a"/>
+    <ellipse cx="185" cy="198" rx="30" ry="26" fill="#fa6a0a"/>
+  </g>
+  <!-- the edge between the top and the front -->
+  <path d="M44 66 L72 88 L208 74" fill="none" stroke="#e85a05" stroke-width="3"/>
+  <!-- holes and crumbs -->
+  <g fill="#fdc77e">
+    <path d="M58 52 L90 44 L100 54 L70 60 Z"/>
+    <path d="M110 34 L130 30 L124 40 Z"/>
+    <path d="M168 50 L186 44 L192 58 L176 60 Z"/>
+    <path d="M44 100 L50 92 L46 130 L40 128 Z"/>
+    <path d="M48 150 L58 146 L52 168 Z"/>
+    <path d="M186 90 L196 88 L192 100 Z"/>
+    <ellipse cx="104" cy="208" rx="14" ry="16" fill="#fca85a"/>
+    <ellipse cx="190" cy="203" rx="14" ry="16" fill="#fca85a"/>
+  </g>
+  <!-- the face -->
+  <g fill="none" stroke="#7a1028" stroke-width="6" stroke-linecap="round">
+    <path d="M100 118 Q114 100 128 116"/>
+    <path d="M160 112 Q174 96 188 110"/>
+    <path d="M136 130 Q145 140 154 128"/>
+    <path d="M96 164 Q104 176 110 168" stroke-width="4"/>
+    <path d="M182 160 Q176 172 170 166" stroke-width="4"/>
+  </g>
+  <g fill="#fb8a8a">
+    <ellipse cx="102" cy="138" rx="14" ry="9"/>
+    <ellipse cx="190" cy="132" rx="14" ry="9"/>
+  </g>
+</svg>

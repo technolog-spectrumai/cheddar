@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.svg" alt="Cheddar" width="200"></p>
+
 # Cheddar
 
 Cheddar is Cedar for robotics: the site rules a robot swarm works under.
