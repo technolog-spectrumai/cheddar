@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Cedar's policies for robotics: the site rules a robot swarm works under"
 readme = "README.md"
 requires-python = ">=3.10"
+license = "Apache-2.0"
 dependencies = []
 
 [tool.setuptools.packages.find]

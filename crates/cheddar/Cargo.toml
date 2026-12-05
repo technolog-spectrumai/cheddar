@@ -3,6 +3,7 @@ name = "cheddar"
 version = "0.1.0"
 description = "Cedar's policies for robotics: the site rules a robot swarm works under"
 edition = "2021"
+license = "Apache-2.0"
 repository = "https://github.com/technolog-spectrumai/cheddar"
 
 [lib]

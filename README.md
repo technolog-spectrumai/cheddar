@@ -224,4 +224,4 @@ This runs the Rust crate's tests and then the Python package's.
 
 ## Licence
 
-Not chosen yet: the owner's decision. Cedar itself is Apache-2.0.
+Apache-2.0 ([LICENSE](LICENSE)), the same as Cedar.
